@@ -3,8 +3,8 @@
 One hotkey restores a two-monitor portrait layout:
 
 - Secondary portrait display: three equal rows. A row holding several apps splits into equal
-  columns, so the default is Chrome across the top, a second Chrome window across the middle,
-  and Slack and a third Chrome window sharing the bottom.
+  columns, so the default is one Chrome window across the top two rows, and Slack and a second
+  Chrome window sharing the bottom.
 - Primary (menu bar) display: Ghostty filling the whole screen.
 
 Any app that is closed gets launched, and any app sitting in native fullscreen gets pulled
@@ -42,7 +42,7 @@ Everything tunable is in the first five lines of `init.lua`:
 | Setting | Meaning |
 | --- | --- |
 | `HOTKEY` | Modifier list and key. |
-| `STACK` | Rows top to bottom, each row a list of apps left to right. Rows split evenly by count, so a fourth row gives quarters, and a row of two gives halves. Listing the same app twice gives it two windows. |
+| `STACK` | Rows top to bottom, each row a list of apps left to right. Rows split evenly by count, so a fourth row gives quarters, and a row of two gives halves. Listing the same app twice gives it two windows. Add `span = n` to a row to make it n rows tall. |
 | `FULLSCREEN_APP` | App that gets the other display in native fullscreen. |
 | `STACK_ON` | `"secondary"` or `"primary"`. Which display holds the stack. Flip this if the stack lands on the wrong panel. |
 

@@ -2,8 +2,7 @@
 
 local HOTKEY = { { "ctrl", "option", "cmd" }, "l" } -- option is the same modifier Hammerspoon calls "alt"
 local STACK = {
-  { "Google Chrome" },
-  { "Google Chrome" },
+  { "Google Chrome", span = 2 },
   { "Slack", "Google Chrome" },
 }
 local FULLSCREEN_APP = "Ghostty"
@@ -213,14 +212,21 @@ end
 
 local function layoutPass()
   local stackScreen, otherScreen = targetScreens()
-  local rows = slice(stackScreen:frame(), #STACK)
+  local units = 0
+  for _, row in ipairs(STACK) do
+    units = units + (row.span or 1)
+  end
+  local bands = slice(stackScreen:frame(), units)
   local skipped = {}
   local claimed = {}
   local names = { FULLSCREEN_APP }
 
   local firstPlaced
-  for i, row in ipairs(STACK) do
-    local cells = slice(rows[i], #row, "h")
+  local band = 1
+  for _, row in ipairs(STACK) do
+    local span = row.span or 1
+    local cells = slice(bands[band]:union(bands[band + span - 1]), #row, "h")
+    band = band + span
     for j, name in ipairs(row) do
       table.insert(names, name)
       local win, err = placeApp(name, cells[j], claimed)
